@@ -1,5 +1,7 @@
 node_modules/
 .next/
+out/
+.pages-stash-tmp/
 prisma/dev.db
 prisma/dev.db-journal
 *.db

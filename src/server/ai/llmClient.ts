@@ -17,15 +17,18 @@ export function resolveLLMConfig(byok?: BYOKConfig | null): LLMRuntimeConfig {
       source: "BYOK",
     };
   }
-  const envKey = process.env.LLM_API_KEY?.trim();
+  const envKey =
+    typeof process !== "undefined" ? process.env?.LLM_API_KEY?.trim() : undefined;
   if (envKey) {
     return {
-      baseUrl: (process.env.LLM_BASE_URL?.trim() || "https://api.deepseek.com/v1").replace(
-        /\/+$/,
-        ""
-      ),
+      baseUrl: (
+        (typeof process !== "undefined" ? process.env?.LLM_BASE_URL?.trim() : "") ||
+        "https://api.deepseek.com/v1"
+      ).replace(/\/+$/, ""),
       apiKey: envKey,
-      model: process.env.LLM_MODEL?.trim() || "deepseek-chat",
+      model:
+        (typeof process !== "undefined" ? process.env?.LLM_MODEL?.trim() : "") ||
+        "deepseek-chat",
       source: "ENV",
     };
   }

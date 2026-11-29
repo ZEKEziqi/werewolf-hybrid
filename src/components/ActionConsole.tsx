@@ -22,6 +22,7 @@ import { NativeModal } from "./NativeModal";
 interface ActionConsoleProps {
   state: ProjectedGameState;
   isHost: boolean;
+  replayHref?: string | null;
   onFillAI: () => void;
   onToggleAnonymous: () => void;
   onStartGame: () => void;
@@ -136,9 +137,9 @@ export function ActionConsole(props: ActionConsoleProps) {
             <p className="mt-1 text-xs text-slate-300">{state.winReason}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {state.matchId && (
+            {(props.replayHref || state.matchId) && (
               <Link
-                href={`/replay/${state.matchId}`}
+                href={props.replayHref || `/replay/${state.matchId}`}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-purple-500 px-4 py-2 text-xs font-bold text-white shadow hover:bg-purple-400"
               >
                 <Eye className="h-3.5 w-3.5" />
