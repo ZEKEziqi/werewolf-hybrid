@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  accent-color: #f59e0b;
+  --scrollbar-thumb: #64748b;
+  --scrollbar-track: #0f1423;
+}
+
+/* Native <dialog> modal best practices: scroll containment & open-scoped display */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-width: min(92vw, 34rem);
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: #101526;
+  color: #f1f5f9;
+  padding: 0;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.72);
+}
+
+dialog::backdrop {
+  background: rgba(4, 6, 12, 0.76);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Standard custom scrollbars (>= 3:1 contrast) with safe legacy WebKit fallback */
+.scroller {
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@supports not (scrollbar-color: auto) {
+  .scroller {
+    scrollbar-width: auto;
+  }
+  .scroller::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scroller::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  .scroller::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+  }
+}
+
+.speaker-pulse {
+  animation: pulse-ring 1.8s ease-in-out infinite;
+}
