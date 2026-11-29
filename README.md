@@ -245,7 +245,6 @@ werewolf-hybrid/
 │       ├── replay/[id]/page.tsx      # 赛后全景内心 OS 时间轴复盘页
 │       └── api/replays/              # 复盘列表与详情 REST 接口
 ├── server.ts                         # Next.js + Socket.IO 统一服务端入口
-├── PLAN.md                           # 完整产品与架构设计规格书
 └── vitest.config.ts                  # Vitest 单元测试配置
 ```
 
