@@ -7,6 +7,7 @@ interface NativeModalProps {
   open: boolean;
   onClose: () => void;
   title: string;
+  wide?: boolean;
   children: React.ReactNode;
 }
 
@@ -16,7 +17,13 @@ interface NativeModalProps {
  * - Does not add redundant role="dialog" or aria-modal attributes.
  * - Resets dialog.returnValue on close to avoid stale return value leaks.
  */
-export function NativeModal({ open, onClose, title, children }: NativeModalProps) {
+export function NativeModal({
+  open,
+  onClose,
+  title,
+  wide = false,
+  children,
+}: NativeModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const titleId = useId();
 
@@ -42,7 +49,11 @@ export function NativeModal({ open, onClose, title, children }: NativeModalProps
   }, [onClose]);
 
   return (
-    <dialog ref={dialogRef} aria-labelledby={titleId}>
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      style={wide ? { maxWidth: "min(94vw, 48rem)" } : undefined}
+    >
       <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
         <h1 id={titleId} className="text-base font-semibold text-amber-100">
           {title}

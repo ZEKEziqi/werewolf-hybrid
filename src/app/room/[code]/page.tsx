@@ -4,6 +4,7 @@ import { use, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  BookOpen,
   Bot,
   Check,
   ClipboardList,
@@ -34,6 +35,7 @@ import { RoundTable, type SeatNote } from "@/components/RoundTable";
 import { NotepadPanel } from "@/components/NotepadPanel";
 import { ActionConsole } from "@/components/ActionConsole";
 import { NativeModal } from "@/components/NativeModal";
+import { RulesModal } from "@/components/RulesModal";
 
 export default function RoomTheaterPage({
   params,
@@ -59,6 +61,7 @@ export default function RoomTheaterPage({
   const [notes, setNotes] = useState<Record<number, SeatNote>>({});
   const [selectedSeat, setSelectedSeat] = useState<number | null>(null);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
 
   // Lobby seat config modal
   const [seatConfigSeatNo, setSeatConfigSeatNo] = useState<number | null>(null);
@@ -398,8 +401,18 @@ export default function RoomTheaterPage({
           </div>
         </div>
 
-        {/* My Role Badge + Mobile Notepad Trigger */}
+        {/* My Role Badge + Rules Guide + Mobile Notepad Trigger */}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setRulesOpen(true)}
+            className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-amber-400 hover:text-amber-200"
+            title="查看 9 人预女猎规则与角色技能"
+          >
+            <BookOpen className="h-3.5 w-3.5 text-amber-400" />
+            <span>规则</span>
+          </button>
+
           {state.me.mySeatNo && state.me.myRole && (
             <div className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-950/40 px-3 py-1 text-xs font-bold text-amber-200">
               <Shield className="h-3.5 w-3.5 text-amber-400" />
@@ -705,6 +718,11 @@ export default function RoomTheaterPage({
           </div>
         )}
       </NativeModal>
+      <RulesModal
+        open={rulesOpen}
+        onClose={() => setRulesOpen(false)}
+        highlightRole={state.me.myRole}
+      />
     </div>
   );
 }

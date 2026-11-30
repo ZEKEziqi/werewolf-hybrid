@@ -4,9 +4,14 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
+  BookOpen,
   Bot,
+  Crosshair,
   ExternalLink,
+  Eye,
   EyeOff,
+  Flame,
+  FlaskConical,
   History,
   KeyRound,
   Moon,
@@ -14,6 +19,7 @@ import {
   Shield,
   Sparkles,
   Swords,
+  User,
   Users,
   Zap,
 } from "lucide-react";
@@ -30,6 +36,7 @@ import {
   saveDemoLaunchConfig,
 } from "@/lib/localReplayStore";
 import { NativeModal } from "@/components/NativeModal";
+import { RulesModal } from "@/components/RulesModal";
 import type { BYOKConfig } from "@/shared/types/game";
 
 const IS_STATIC_DEMO = process.env.NEXT_PUBLIC_STATIC_DEMO === "true";
@@ -60,6 +67,7 @@ export default function LobbyHomePage() {
 
   // BYOK config
   const [byokOpen, setByokOpen] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
   const [byokBaseUrl, setByokBaseUrl] = useState("https://api.deepseek.com/v1");
   const [byokApiKey, setByokApiKey] = useState("");
   const [byokModel, setByokModel] = useState("deepseek-chat");
@@ -194,6 +202,16 @@ export default function LobbyHomePage() {
               ? "纯前端浏览器运行版本：填入你自己的大模型 API Key（支持 DeepSeek / OpenRouter 等兼容 OpenAI 接口）即可直接与 8 位性格各异的 AI 展开传统狼人杀博弈，赛后解锁全员底牌与 AI 内心 OS。"
               : "1 人随时配 8 AI 秒开，或拉好友进房混排补位。开启「匿名模式」后连 F12 抓包也无法区分真假玩家，赛后解锁全员底牌、狼队密谋与每个 AI 的腹黑内心 OS。"}
           </p>
+          <div className="mt-4">
+            <button
+              type="button"
+              onClick={() => setRulesOpen(true)}
+              className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-950/40 px-4 py-1.5 text-xs font-semibold text-amber-200 transition hover:border-amber-300 hover:bg-amber-900/50"
+            >
+              <BookOpen className="h-3.5 w-3.5 text-amber-400" />
+              第一次玩？点此查看 9人预女猎 角色牌 & 每步流程指南
+            </button>
+          </div>
         </header>
 
         {/* Main Action Card */}
@@ -468,6 +486,112 @@ export default function LobbyHomePage() {
           )}
         </section>
 
+        {/* Newbie Quick-Start Guide Section */}
+        <section className="rounded-2xl border border-slate-800/80 bg-[#0d111f]/85 p-5 sm:p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="flex items-center gap-2 text-sm font-bold text-amber-100">
+                <BookOpen className="h-4 w-4 text-amber-400" />
+                新手 30 秒速览：9人预女猎规则与每步流程
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-400">
+                好人阵营淘汰全部 3 狼获胜；狼人阵营杀光全部 3 神或全部 3 民（屠边）即胜。
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setRulesOpen(true)}
+              className="rounded-lg border border-amber-500/40 bg-amber-950/40 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-900/50"
+            >
+              查看完整细则与术语速查 →
+            </button>
+          </div>
+
+          {/* 5 Role Cards at a glance */}
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="rounded-xl border border-red-500/30 bg-red-950/20 p-3">
+              <div className="flex items-center justify-between text-xs font-bold text-red-200">
+                <span className="inline-flex items-center gap-1">
+                  <Flame className="h-3.5 w-3.5 text-red-400" />
+                  狼人
+                </span>
+                <span className="font-mono text-[10px]">×3</span>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
+                夜里密聊刀人；白天伪装好人或悍跳，发言期可随时<strong>自爆</strong>直接入夜。
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-sky-500/30 bg-sky-950/20 p-3">
+              <div className="flex items-center justify-between text-xs font-bold text-sky-200">
+                <span className="inline-flex items-center gap-1">
+                  <Eye className="h-3.5 w-3.5 text-sky-400" />
+                  预言家
+                </span>
+                <span className="font-mono text-[10px]">×1</span>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
+                每晚查验 1 人知晓好坏（金水/查杀），白天起跳报验带队出狼。
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-purple-500/30 bg-purple-950/20 p-3">
+              <div className="flex items-center justify-between text-xs font-bold text-purple-200">
+                <span className="inline-flex items-center gap-1">
+                  <FlaskConical className="h-3.5 w-3.5 text-purple-400" />
+                  女巫
+                </span>
+                <span className="font-mono text-[10px]">×1</span>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
+                解药、毒药各 1 瓶，同夜禁双药；仅首夜可自救，解药用完不再见刀口。
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-amber-500/30 bg-amber-950/20 p-3">
+              <div className="flex items-center justify-between text-xs font-bold text-amber-200">
+                <span className="inline-flex items-center gap-1">
+                  <Crosshair className="h-3.5 w-3.5 text-amber-400" />
+                  猎人
+                </span>
+                <span className="font-mono text-[10px]">×1</span>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
+                被狼刀或放逐可翻牌开枪带走 1 人（被女巫毒死无法开枪）。
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-slate-700/80 bg-slate-900/50 p-3">
+              <div className="flex items-center justify-between text-xs font-bold text-slate-200">
+                <span className="inline-flex items-center gap-1">
+                  <User className="h-3.5 w-3.5 text-slate-300" />
+                  平民
+                </span>
+                <span className="font-mono text-[10px]">×3</span>
+              </div>
+              <p className="mt-1.5 text-[11px] leading-relaxed text-slate-300">
+                无夜间技能，靠白天听发言、看票型辨真假预言家并投票出狼。
+              </p>
+            </div>
+          </div>
+
+          {/* 4-Step Loop */}
+          <div className="mt-3 grid gap-2 border-t border-slate-800/80 pt-3 text-[11px] text-slate-300 sm:grid-cols-4">
+            <div className="rounded-lg bg-slate-950/60 px-3 py-2">
+              <strong className="text-indigo-300">① 黑夜行动</strong>：狼人密聊落刀，预言家查验，女巫决定救或毒。
+            </div>
+            <div className="rounded-lg bg-slate-950/60 px-3 py-2">
+              <strong className="text-amber-300">② 天亮死讯</strong>：公布昨晚倒牌（不翻底牌）；仅首夜死者留遗言。
+            </div>
+            <div className="rounded-lg bg-slate-950/60 px-3 py-2">
+              <strong className="text-sky-300">③ 麦序发言</strong>：按号位依次发言盘逻辑，狼人可随时自爆入夜。
+            </div>
+            <div className="rounded-lg bg-slate-950/60 px-3 py-2">
+              <strong className="text-emerald-300">④ 投票放逐</strong>：全员暗投亮票，最高票出局，平票进 PK 重投。
+            </div>
+          </div>
+        </section>
+
         {/* Recent Replays Section */}
         <section className="rounded-2xl border border-slate-800/80 bg-[#0d111f]/80 p-5 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
@@ -600,6 +724,8 @@ export default function LobbyHomePage() {
           </div>
         </NativeModal>
       )}
+      {/* Newbie Rules & Roles Guide Modal */}
+      <RulesModal open={rulesOpen} onClose={() => setRulesOpen(false)} />
     </main>
   );
 }

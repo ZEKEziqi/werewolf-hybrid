@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  BookOpen,
   ClipboardList,
   Eye,
   EyeOff,
@@ -24,6 +25,7 @@ import { RoundTable, type SeatNote } from "@/components/RoundTable";
 import { NotepadPanel } from "@/components/NotepadPanel";
 import { ActionConsole } from "@/components/ActionConsole";
 import { NativeModal } from "@/components/NativeModal";
+import { RulesModal } from "@/components/RulesModal";
 import { LocalSoloEngine } from "@/lib/localSoloEngine";
 import { loadDemoLaunchConfig } from "@/lib/localReplayStore";
 import { getSavedNickname } from "@/lib/socket";
@@ -38,6 +40,7 @@ export default function LocalSoloPlayPage() {
   const [notes, setNotes] = useState<Record<number, SeatNote>>({});
   const [selectedSeat, setSelectedSeat] = useState<number | null>(null);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
   const [runNonce, setRunNonce] = useState(0);
 
   const engineRef = useRef<LocalSoloEngine | null>(null);
@@ -281,6 +284,16 @@ export default function LocalSoloPlayPage() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            onClick={() => setRulesOpen(true)}
+            className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-slate-200 transition hover:border-amber-400 hover:text-amber-200"
+            title="查看 9 人预女猎规则与角色技能"
+          >
+            <BookOpen className="h-3.5 w-3.5 text-amber-400" />
+            <span>规则</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setRunNonce((n) => n + 1)}
             className="inline-flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-slate-300 hover:border-amber-400 hover:text-amber-200"
           >
@@ -459,6 +472,11 @@ export default function LocalSoloPlayPage() {
           />
         </div>
       </NativeModal>
+      <RulesModal
+        open={rulesOpen}
+        onClose={() => setRulesOpen(false)}
+        highlightRole={state.me.myRole}
+      />
     </div>
   );
 }
